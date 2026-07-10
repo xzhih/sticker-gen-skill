@@ -7,9 +7,9 @@ description: Use when creating raster sticker packs, hand-drawn character sticke
 
 ## Overview
 
-Create coherent sticker packs as separate transparent PNGs, not one opaque collage. Establish one visual source of truth, use `$imagegen` for every visual, and use deterministic processing for extraction, normalization, packaging, and numerical QA.
+Create coherent sticker packs as separate transparent PNGs, not one opaque collage. Establish one visual source of truth, use the available image-generation capability for visual source groups, and use deterministic processing for extraction, normalization, packaging, and numerical QA.
 
-**REQUIRED SUB-SKILL:** Load and follow `$imagegen` before visual generation. Use `$hatch-pet` instead for animated Codex pets or sprite atlases.
+Use the image-generation tool available in the current agent environment. Do not require a specific provider, API, CLI, or skill. Use `$hatch-pet` instead for animated Codex pets or sprite atlases.
 
 ## Visible Progress
 
@@ -34,7 +34,7 @@ Read [workflow-contract.md](references/workflow-contract.md) before preparing a 
 
 Adapt these validated controls from `$hatch-pet` without inheriting its animation protocol:
 
-- use `$imagegen` as the only visual-generation layer;
+- use one available image-generation capability consistently for each visual source group;
 - anchor every later group to one approved visual source;
 - persist one non-conflicting chroma key through prompt, request, processing, and QA;
 - keep image prompts visual and keep geometry/QA rules in deterministic code;
@@ -47,19 +47,19 @@ Do not inherit animation rows, look directions, atlas geometry, or pet packaging
 
 ## Canonical Visual Anchor
 
-For a single source sheet, user references or the approved selected sheet may be the anchor. For a multi-sheet pack without usable references, generate and approve the first source group before later groups. Copy it to `references/canonical-anchor.png` and attach it to every later `$imagegen` job.
+For a single source sheet, user references or the approved selected sheet may be the anchor. For a multi-sheet pack without usable references, generate and approve the first source group before later groups. Copy it to `references/canonical-anchor.png` and provide it to every later visual-generation request when the available tool accepts reference images.
 
 The anchor locks line construction, palette roles, texture, proportions, face language, rim width, and visual scale. A later group that drifts from it fails visual QA even when its alpha is valid.
 
 ### Built-In Preset Anchors
 
-`orbit-task-crew` has a bundled visual anchor at [preset-anchors/orbit-task-crew.png](references/preset-anchors/orbit-task-crew.png). When this preset is selected, copy that image to `references/canonical-anchor.png` before creating visual jobs and attach it to every `$imagegen` job, including the first group. Treat the anchor as style and character-system evidence, not as a fixed subject list or a scene to reproduce.
+`orbit-task-crew` has a bundled visual anchor at [preset-anchors/orbit-task-crew.png](references/preset-anchors/orbit-task-crew.png). When this preset is selected, copy that image to `references/canonical-anchor.png` before creating visual jobs and provide it to every visual-generation request when supported, including the first group. Treat the anchor as style and character-system evidence, not as a fixed subject list or a scene to reproduce.
 
 Default an `orbit-task-crew` pack to two source groups when the brief supports it: three distinct task-role mascots, followed by four to six celestial or work-object stickers. Keep every output independently usable. The final website or document may arrange the crew near a curved ground and the objects above them, but do not bake that full layout into each sticker sheet.
 
 ## Image Generation
 
-Use `$imagegen` only. Do not call an image API or CLI directly or substitute locally drawn assets. Use one lightweight visual worker per independent source group when available; otherwise perform the same checks in the parent.
+Use the available image-generation capability. Do not require a particular image API, CLI, model, or sub-skill. Prefer one lightweight visual worker per independent source group when available; otherwise perform the same checks in the parent. If the tool cannot accept reference images, encode the canonical anchor's observable traits precisely in the prompt and visually compare the result before accepting it.
 
 Each sheet contains three through six complete subjects on one perfectly flat chroma background, with generous outer margins and large blank gaps. Use an informal row or arc, not equal cells. Require one connected sticker silhouette per subject. Join small accents through the backing rim, or omit detached marks when the template has no rim.
 

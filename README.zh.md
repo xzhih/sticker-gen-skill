@@ -16,16 +16,11 @@
 
 skill 会分别选择 **模板** 和 **finish**。模板定义视觉家族，内置模板为 `orbit-task-crew`、`colorful-hand-drawn`、`monochrome-doodle`、`retro-print` 和 `soft-crayon`；`reference-derived` 使用用户提供的参考图。finish 只定义表面处理：`clean-flat`（默认）、`marker-grain`、`ink-doodle`、`retro-screen-print` 和 `soft-crayon`。
 
-## 本地安装
-
-在 GitHub 仓库地址确定之前，可将 skill 复制到 Codex 的 skills 目录：
+## 安装
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs"
-cp -R skills/creating-sticker-packs/. "${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs/"
+npx skills@latest add xzhih/sticker-gen-skill --skill creating-sticker-packs
 ```
-
-仓库发布后，这里会补上最终的 `npx skills` 安装命令。
 
 ## 快速开始
 
@@ -99,7 +94,7 @@ run/
 
 ## 运行要求
 
-视觉生成依赖 Codex 的 `$imagegen` skill。动态 Codex 宠物和精灵图集应改用 `$hatch-pet`。
+使用当前 agent 环境中可用的任意图片生成能力即可；本 skill 不依赖特定供应商、模型、API、CLI 或子 skill。动态 Codex 宠物和精灵图集应改用 `$hatch-pet`。
 
 内置处理器需要 Python 3，并依赖：
 

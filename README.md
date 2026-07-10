@@ -16,16 +16,11 @@ A Codex skill for creating coherent raster sticker packs as separate transparent
 
 The skill resolves two independent choices: a **template** for the visual family and a **finish** for surface treatment. Built-in template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`; `reference-derived` uses supplied images. Finish IDs are `clean-flat` (the default), `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
 
-## Install Locally
-
-Until this repository has a GitHub remote, copy the skill into your Codex skills directory:
+## Install
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs"
-cp -R skills/creating-sticker-packs/. "${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs/"
+npx skills@latest add xzhih/sticker-gen-skill --skill creating-sticker-packs
 ```
-
-After the repository is published, this section will be updated with its final `npx skills` install command.
 
 ## Quick Start
 
@@ -99,7 +94,7 @@ The preview images for the last four rows intentionally demonstrate their option
 
 ## Requirements
 
-Visual generation requires Codex's `$imagegen` skill. Animated Codex pets and sprite atlases belong to `$hatch-pet` instead.
+Use any image-generation capability available in the current agent environment. The skill does not require a particular provider, model, API, CLI, or sub-skill. Animated Codex pets and sprite atlases belong to `$hatch-pet` instead.
 
 The bundled processor requires Python 3 with:
 

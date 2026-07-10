@@ -5,7 +5,7 @@
 ```text
 run/
   sticker_request.json
-  imagegen-jobs.json
+  visual-jobs.json
   prompts/<group>.md
   references/canonical-anchor.png
   decoded/<group>.png
@@ -69,11 +69,11 @@ For the `orbit-task-crew` preset, use the built-in two-group architecture unless
 }
 ```
 
-Choose the chroma key by palette distance as usual; the value above is illustrative. Copy `references/preset-anchors/orbit-task-crew.png` from the installed skill to the run's `references/canonical-anchor.png`, then list that run-local anchor in `input_images` for every visual job.
+Choose the chroma key by palette distance as usual; the value above is illustrative. Copy `references/preset-anchors/orbit-task-crew.png` from the installed skill to the run's `references/canonical-anchor.png`, then provide that run-local anchor to every visual job when the selected image-generation capability supports reference images.
 
 ## Visual Job Manifest
 
-Keep `imagegen-jobs.json` small. Use one `anchor` job when the user references are not already a usable anchor, then one job per source group:
+Keep `visual-jobs.json` small. Use one `anchor` job when the user references are not already a usable anchor, then one job per source group:
 
 ```json
 {
@@ -115,7 +115,7 @@ Write one concise prompt per source group in this order:
 
 Each source sheet contains three through six subjects. Split larger packs into multiple jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
 
-For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask `$imagegen` to render the final planetary website composition; arrangement belongs to the consuming layout.
+For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask the image generator to render the final planetary website composition; arrangement belongs to the consuming layout.
 
 Before selection, visually check exact count, identity, style, spacing, complete edges, flat background, and accidental text.
 
