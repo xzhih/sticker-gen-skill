@@ -1,0 +1,109 @@
+# Sticker Templates and Finish Options
+
+Choose a `template` for the subject family, then choose a `finish` for surface treatment. These choices are independent. The default finish is `clean-flat`; do not add visible texture unless the user asks for another finish.
+
+## Template IDs
+
+Built-in template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. `reference-derived` is available when the user supplies usable visual references.
+
+### Orbit Task Crew
+
+Use the bundled [visual anchor](preset-anchors/orbit-task-crew.png) with every source group. Its white background is presentation-only; source sheets still use the selected chroma key.
+
+- **Intent:** a colorful crew of task specialists with playful orbital objects in one product world.
+- **Line:** bold charcoal-black outer contour with slight hand-drawn pressure variation; thinner but still graphic prop lines.
+- **Palette:** saturated role colors with black and white structural contrast plus one or two prop accents.
+- **Character root:** compact upright four-lobed or bean mascots, stubby feet, short flexible arms, no visible neck.
+- **Face:** two oversized vertical white eyes, black pupils, and a tiny black mouth.
+- **Role language:** one clear job plus an oversized readable prop.
+- **Object family:** simple sun, crescent moon, star, comet, ringed planet, paper plane, pencil, cloud, spark, or envelope.
+- **Rim:** broad white die-cut backing connected around hands, props, and intentional accents.
+- **Composition:** a three-role crew group plus a four-to-six object group, each with generous real blank gaps.
+- **Avoid:** astronauts by default, full space scenes, identical poses, costume drift, thin vector lines, dense micro-detail, typography, logos, and branded-character imitation.
+
+### Colorful Hand-Drawn
+
+- **Line:** irregular charcoal-black contour, bold and readable, with small hand-pressure variation.
+- **Palette:** saturated green, blue, coral, yellow, violet, cyan, and orange; black and white remain structural.
+- **Shape:** compact rounded silhouettes with expressive poses and oversized readable props.
+- **Rim:** broad white die-cut rim with a black outer contour; connect intended accents through the backing.
+- **Composition:** one clear action or unmistakable object silhouette per sticker.
+- **Avoid:** typography, logos, tiny scene details, glossy 3D rendering, floor shadows, and loose detached noise.
+
+### Monochrome Doodle
+
+- **Line:** lively black contour with varied controlled weight and occasional filled black areas.
+- **Palette:** black and white, with one user-selected accent color when requested.
+- **Shape:** economical iconic silhouettes, large negative spaces, and simple expressions.
+- **Rim:** a white backing only when needed to keep the sticker connected; otherwise one continuous silhouette.
+- **Composition:** centered subject with intentional asymmetry and generous breathing room.
+- **Avoid:** photorealism, disconnected specks, faux notebook paper, and readable words.
+
+### Retro Print
+
+- **Line:** heavy black contour and compact geometric rhythm.
+- **Palette:** three to five spot-color roles drawn from vermilion, cobalt, mustard, leaf green, pink, black, and warm white.
+- **Shape:** bold flat forms with clear poster-like planes.
+- **Rim:** warm-white or plain-white die-cut backing, consistent across the pack.
+- **Composition:** confident poster-like crops while keeping every subject inside safe margins.
+- **Avoid:** chrome, neon glow, photographic realism, distressed transparency holes, and fake vintage lettering.
+
+### Soft Crayon
+
+- **Line:** dark colored outline, continuous and readable.
+- **Palette:** cheerful muted colors with two brighter accents; avoid beige-dominant packs.
+- **Shape:** soft squat forms, simple faces, rounded props, and calm poses.
+- **Rim:** white or pale cool-gray backing with enough width for readable edges.
+- **Composition:** centered or gently tilted subjects with no floating scene background.
+- **Avoid:** watercolor bleed, translucent fog, floor shadows, and disconnected dust.
+
+### Reference-Derived
+
+Extract line construction, palette roles, silhouette and proportion, face and prop language, rim treatment, composition, traits to preserve, and artifacts to avoid from the supplied references. Use `clean-flat` unless the reference visibly requires a different finish or the user requests one.
+
+## Finish Options
+
+Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`. The finish controls material only; it does not change the selected template's silhouette, palette roles, face language, rim, subject count, or composition.
+
+### Clean Flat (default)
+
+Prompt clause: `clean flat cartoon color; opaque smooth high-saturation fills; at most gentle tonal modulation inside large fills; no visible material texture.`
+
+Avoid visible grain, hatching, halftone, wax, paper texture, registration offsets, airbrush, glossy highlights, realistic lighting, and 3D volume.
+
+### Marker Grain
+
+Prompt clause: `light marker or colored-pencil grain inside otherwise flat opaque color regions; keep contours and edges crisp.`
+
+Avoid heavy scratchiness, paper background texture, and grain that reduces thumbnail readability.
+
+### Ink Doodle
+
+Prompt clause: `sparse controlled ink hatching and a few scribble marks inside the silhouette; preserve clean opaque fills and readable negative space.`
+
+Avoid dense crosshatching, gray wash, notebook-paper treatment, and detached marks.
+
+### Retro Screen Print
+
+Prompt clause: `restrained halftone, light ink grain, and slight registration offset inside flat spot-color shapes; preserve opaque edges.`
+
+Avoid photographic grain, distressed transparency holes, smooth gradients, chrome, and neon glow.
+
+### Soft Crayon
+
+Prompt clause: `visible but restrained wax or pastel grain inside opaque color regions; preserve continuous readable contours and clean alpha edges.`
+
+Avoid airbrush blur, watercolor bleed, translucent fog, and loose dust.
+
+## Chroma Selection
+
+Choose the key farthest from the requested palette and persist it in `sticker_request.json`:
+
+| Subject palette contains | Prefer key |
+| --- | --- |
+| bright green or yellow-green | `#ff00ff` magenta |
+| magenta, pink, or violet | `#00e5ff` cyan |
+| cyan, turquoise, or bright blue | `#00ff00` green |
+| mixed saturated colors | compare references and choose the least-used candidate |
+
+Use the same exact key in the generation prompt, request file, processing script, and QA report.

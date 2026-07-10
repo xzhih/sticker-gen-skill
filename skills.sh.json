@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Sticker Packs",
+      "description": "Skills for generating coherent raster sticker packs, extracting transparent PNGs, and validating packaged outputs.",
+      "skills": [
+        "creating-sticker-packs"
+      ]
+    }
+  ]
+}

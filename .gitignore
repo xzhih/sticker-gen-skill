@@ -1,0 +1,28 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Generated output and scratch
+build/
+dist/
+tmp/
+coverage/
+
+# Design and execution notes
+docs/superpowers/
+
+# Local worktrees
+.worktrees/

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "monochrome-doodle-showcase",
+  "style": "monochrome-doodle",
+  "chroma_key": "#00e5ff",
+  "groups": [
+    {
+      "id": "showcase",
+      "source": "decoded/showcase.png",
+      "expected_count": 4,
+      "keyed_source": "work/keyed/showcase.png",
+      "ok": true,
+      "found_count": 4,
+      "boxes": [
+        [
+          116,
+          255,
+          370,
+          621
+        ],
+        [
+          542,
+          236,
+          769,
+          629
+        ],
+        [
+          931,
+          225,
+          1235,
+          631
+        ],
+        [
+          1347,
+          289,
+          1690,
+          571
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 4
+  }
+}

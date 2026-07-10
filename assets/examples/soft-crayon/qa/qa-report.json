@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "soft-crayon-showcase",
+  "style": "soft-crayon",
+  "chroma_key": "#00ff00",
+  "groups": [
+    {
+      "id": "showcase",
+      "source": "decoded/showcase.png",
+      "expected_count": 4,
+      "keyed_source": "work/keyed/showcase.png",
+      "ok": true,
+      "found_count": 4,
+      "boxes": [
+        [
+          38,
+          293,
+          468,
+          608
+        ],
+        [
+          550,
+          250,
+          847,
+          619
+        ],
+        [
+          966,
+          276,
+          1277,
+          623
+        ],
+        [
+          1356,
+          276,
+          1736,
+          615
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 4
+  }
+}

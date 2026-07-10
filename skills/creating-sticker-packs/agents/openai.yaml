@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Sticker Packs"
+  short_description: "Generate transparent sticker packs with deterministic QA"
+  default_prompt: "Use $creating-sticker-packs to create a coherent transparent sticker pack from this brief."

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "pack_name": "retro-print-showcase",
+  "style": "retro-print",
+  "chroma_key": "#00e5ff",
+  "stickers": [
+    {
+      "name": "cassette-player",
+      "slug": "cassette-player",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "retro-print",
+      "path": "cassette-player.png",
+      "sha256": "494b8912403394c93d3814a71a426dc27382c7db957e3b11e6db6c727ea848f5"
+    },
+    {
+      "name": "orange",
+      "slug": "orange",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "retro-print",
+      "path": "orange.png",
+      "sha256": "0ea173e2038e46f4be8859937b3bf1d2ed27d07ed0757b921dd924dc70797dd5"
+    },
+    {
+      "name": "roller-skate",
+      "slug": "roller-skate",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "retro-print",
+      "path": "roller-skate.png",
+      "sha256": "fc56cc0e348c108fbeed65bed9d743469ad7386becfdb7f7756243c866fc0549"
+    },
+    {
+      "name": "flower-vase",
+      "slug": "flower-vase",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "retro-print",
+      "path": "flower-vase.png",
+      "sha256": "eafdbbc0915c888e4f2a86fe461e4be8e027b5d275a89f55ad53f02c78157fa9"
+    }
+  ]
+}

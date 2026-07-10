@@ -1,0 +1,151 @@
+# Sticker Pack Workflow Contract
+
+## Run Layout
+
+```text
+run/
+  sticker_request.json
+  imagegen-jobs.json
+  prompts/<group>.md
+  references/canonical-anchor.png
+  decoded/<group>.png
+  work/
+  final/<sticker>.png
+  final/manifest.json
+  qa/contact-sheet.png
+  qa/qa-report.json
+```
+
+## Request Schema
+
+Write `sticker_request.json` before processing:
+
+```json
+{
+  "pack_name": "content-space",
+  "template": "colorful-hand-drawn",
+  "finish": "clean-flat",
+  "style": "colorful-hand-drawn",
+  "canvas_size": 512,
+  "padding_ratio": 0.1,
+  "chroma_key": "#ff00ff",
+  "groups": [
+    {
+      "id": "characters",
+      "source": "decoded/characters.png",
+      "names": ["topic-scout", "outline-editor", "publish-planner"]
+    }
+  ]
+}
+```
+
+Names define the expected subject count and final reading order. Keep names unique after lowercase hyphen normalization. Keep every source path inside the run directory. `template` defines the visual family; `finish` defines surface treatment and defaults to `clean-flat`. Keep `style` equal to `template` so the existing processor can write compatible manifest metadata. A legacy request that has only `style` treats that value as `template` and defaults `finish` to `clean-flat`.
+
+Template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
+
+For the `orbit-task-crew` preset, use the built-in two-group architecture unless the brief calls for a smaller pack:
+
+```json
+{
+  "pack_name": "content-orbit",
+  "template": "orbit-task-crew",
+  "finish": "clean-flat",
+  "style": "orbit-task-crew",
+  "canvas_size": 512,
+  "padding_ratio": 0.1,
+  "chroma_key": "#00ff00",
+  "groups": [
+    {
+      "id": "task-crew",
+      "source": "decoded/task-crew.png",
+      "names": ["topic-scout", "outline-editor", "publish-planner"]
+    },
+    {
+      "id": "orbit-objects",
+      "source": "decoded/orbit-objects.png",
+      "names": ["sun", "moon", "planet", "comet", "paper-plane", "pencil"]
+    }
+  ]
+}
+```
+
+Choose the chroma key by palette distance as usual; the value above is illustrative. Copy `references/preset-anchors/orbit-task-crew.png` from the installed skill to the run's `references/canonical-anchor.png`, then list that run-local anchor in `input_images` for every visual job.
+
+## Visual Job Manifest
+
+Keep `imagegen-jobs.json` small. Use one `anchor` job when the user references are not already a usable anchor, then one job per source group:
+
+```json
+{
+  "jobs": [
+    {
+      "id": "characters",
+      "status": "pending",
+      "depends_on": [],
+      "prompt_file": "prompts/characters.md",
+      "input_images": [],
+      "output_path": "decoded/characters.png"
+    },
+    {
+      "id": "objects",
+      "status": "pending",
+      "depends_on": ["characters"],
+      "prompt_file": "prompts/objects.md",
+      "input_images": ["references/canonical-anchor.png"],
+      "output_path": "decoded/objects.png"
+    }
+  ]
+}
+```
+
+After selecting a generated result, copy that exact file into `output_path`, record its original path as `source_path`, and set `status` to `complete`. Do not mark a visual job complete before its source sanity check passes.
+
+## Source Prompt Recipe
+
+Write one concise prompt per source group in this order:
+
+1. Exact subject list and count.
+2. Approved template contract and canonical-anchor cues.
+3. Separate finish clause; use the `clean-flat` clause when finish is omitted.
+4. Informal row or arc arrangement with large real blank gaps.
+5. Complete silhouette and generous outer margins.
+6. Exact persisted chroma key as a perfectly flat solid background.
+7. Rim/backing treatment that keeps intended accents connected.
+8. No text, labels, logos, scenery, gradients, shadows, glow, crop, overlap, or loose fragments.
+
+Each source sheet contains three through six subjects. Split larger packs into multiple jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
+
+For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask `$imagegen` to render the final planetary website composition; arrangement belongs to the consuming layout.
+
+Before selection, visually check exact count, identity, style, spacing, complete edges, flat background, and accidental text.
+
+## Deterministic Processing
+
+Call `load_workspace_dependencies` and set `PYTHON` to the exact returned Python executable. The script requires Pillow and NumPy.
+
+```bash
+SKILL_DIR="${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs"
+"$PYTHON" "$SKILL_DIR/scripts/process_sticker_sheet.py" \
+  --run-dir /absolute/path/to/run \
+  --force
+```
+
+The processor writes QA even when packaging fails. It withholds `final/manifest.json` until all groups pass.
+
+## Failure Map
+
+| Code | Action |
+|---|---|
+| `subject-count-mismatch` | Regenerate only the affected group with exact count and clearer separation. |
+| `edge-clipped` | Regenerate that group with larger outer margins. |
+| `missing-source` | Re-run the missing visual job and copy its selected output. |
+| `invalid-request` | Correct request fields or chroma value without regenerating images. |
+| `processing-error` | Fix the deterministic input or runtime before considering regeneration. |
+| visual `style-drift` | Regenerate the drifting group with the canonical anchor attached. |
+| visual `subjects-overlap` | Regenerate the affected group with larger blank gaps. |
+
+Preserve every decoded source group that passed. If the same visual root failure occurs twice, change the arrangement or simplify the disconnected detail instead of merely rewording the same prompt.
+
+## Final Retention
+
+Keep `sticker_request.json`, final PNGs, `final/manifest.json`, `qa/contact-sheet.png`, and `qa/qa-report.json`. Keep source groups while repairing. After success, remove generated originals, prompts, keyed intermediates, and extracted work unless the user requests debug artifacts.

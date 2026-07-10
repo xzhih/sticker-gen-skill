@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "retro-print-showcase",
+  "style": "retro-print",
+  "chroma_key": "#00e5ff",
+  "groups": [
+    {
+      "id": "showcase",
+      "source": "decoded/showcase.png",
+      "expected_count": 4,
+      "keyed_source": "work/keyed/showcase.png",
+      "ok": true,
+      "found_count": 4,
+      "boxes": [
+        [
+          46,
+          179,
+          422,
+          667
+        ],
+        [
+          507,
+          209,
+          880,
+          653
+        ],
+        [
+          944,
+          201,
+          1352,
+          659
+        ],
+        [
+          1384,
+          173,
+          1717,
+          672
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 4
+  }
+}

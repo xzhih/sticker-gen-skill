@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "orbit-task-crew-showcase",
+  "style": "orbit-task-crew",
+  "chroma_key": "#00ff00",
+  "groups": [
+    {
+      "id": "task-crew",
+      "source": "decoded/task-crew.png",
+      "expected_count": 3,
+      "keyed_source": "work/keyed/task-crew.png",
+      "ok": true,
+      "found_count": 3,
+      "boxes": [
+        [
+          111,
+          177,
+          562,
+          680
+        ],
+        [
+          680,
+          177,
+          1120,
+          680
+        ],
+        [
+          1225,
+          182,
+          1691,
+          682
+        ]
+      ]
+    },
+    {
+      "id": "orbit-objects",
+      "source": "decoded/orbit-objects.png",
+      "expected_count": 6,
+      "keyed_source": "work/keyed/orbit-objects.png",
+      "ok": true,
+      "found_count": 6,
+      "boxes": [
+        [
+          106,
+          98,
+          497,
+          480
+        ],
+        [
+          608,
+          98,
+          951,
+          480
+        ],
+        [
+          1052,
+          136,
+          1446,
+          432
+        ],
+        [
+          109,
+          606,
+          493,
+          846
+        ],
+        [
+          587,
+          556,
+          966,
+          882
+        ],
+        [
+          1096,
+          540,
+          1391,
+          904
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 9
+  }
+}

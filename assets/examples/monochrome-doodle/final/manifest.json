@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "pack_name": "monochrome-doodle-showcase",
+  "style": "monochrome-doodle",
+  "chroma_key": "#00e5ff",
+  "stickers": [
+    {
+      "name": "coffee-cup",
+      "slug": "coffee-cup",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "monochrome-doodle",
+      "path": "coffee-cup.png",
+      "sha256": "3e698d6fc5d1e181dc8d04ca3902cd85d3cae9d15ba2f43421ca16c871136d10"
+    },
+    {
+      "name": "pencil",
+      "slug": "pencil",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "monochrome-doodle",
+      "path": "pencil.png",
+      "sha256": "95a8456f7f7f8279709fc237014648d7f6e5ee7134849503f58f0dfb3c61c315"
+    },
+    {
+      "name": "lightbulb",
+      "slug": "lightbulb",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "monochrome-doodle",
+      "path": "lightbulb.png",
+      "sha256": "f3ad1ee90d74644d7a1ac4a145d755c845145e9976b36a8cc9abc414e1478dfd"
+    },
+    {
+      "name": "paper-airplane",
+      "slug": "paper-airplane",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "monochrome-doodle",
+      "path": "paper-airplane.png",
+      "sha256": "01866d2c8899149b6b2aa80447a5497bd3f03a5a7a4915061e71a2456856e087"
+    }
+  ]
+}

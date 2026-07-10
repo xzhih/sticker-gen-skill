@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "pack_name": "soft-crayon-showcase",
+  "style": "soft-crayon",
+  "chroma_key": "#00ff00",
+  "stickers": [
+    {
+      "name": "cloud",
+      "slug": "cloud",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "soft-crayon",
+      "path": "cloud.png",
+      "sha256": "f8bad7abc9f2fe3f124b09ccf9fc3cd25a14c2e4f831c380ce0ac442449abc4b"
+    },
+    {
+      "name": "strawberry",
+      "slug": "strawberry",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "soft-crayon",
+      "path": "strawberry.png",
+      "sha256": "93722c9053118c6100d1dd0c4eb48af63d6b0a432205a266711e40b3e1d4d072"
+    },
+    {
+      "name": "sleepy-moon",
+      "slug": "sleepy-moon",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "soft-crayon",
+      "path": "sleepy-moon.png",
+      "sha256": "dce698a8635edcda11f3fb9be475ff3eb3937d7d11f61edf37ca72c24d2a01c9"
+    },
+    {
+      "name": "tiny-house",
+      "slug": "tiny-house",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "style": "soft-crayon",
+      "path": "tiny-house.png",
+      "sha256": "813a5a72675d38c3b2f485cea253bcc73e65857eed16075a88282333a7c5032f"
+    }
+  ]
+}
