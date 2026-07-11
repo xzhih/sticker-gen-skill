@@ -38,6 +38,8 @@ class StickerProcessorTests(unittest.TestCase):
         image.save(source)
         request = {
             "pack_name": "test-pack",
+            "template": "colorful-hand-drawn",
+            "finish": "marker-grain",
             "style": "colorful-hand-drawn",
             "canvas_size": canvas_size,
             "padding_ratio": 0.1,
@@ -159,7 +161,14 @@ class StickerProcessorTests(unittest.TestCase):
             manifest = json.loads(
                 (run_dir / "final" / "manifest.json").read_text(encoding="utf-8")
             )
+            self.assertEqual(manifest["template"], "colorful-hand-drawn")
+            self.assertEqual(manifest["finish"], "marker-grain")
+            self.assertEqual(report["template"], "colorful-hand-drawn")
+            self.assertEqual(report["finish"], "marker-grain")
             self.assertEqual([item["name"] for item in manifest["stickers"]], ["moon", "planet"])
+            for item in manifest["stickers"]:
+                self.assertEqual(item["template"], "colorful-hand-drawn")
+                self.assertEqual(item["finish"], "marker-grain")
             for name in ("moon", "planet"):
                 sticker = Image.open(run_dir / "final" / f"{name}.png").convert("RGBA")
                 self.assertEqual(sticker.size, (256, 256))
@@ -172,6 +181,28 @@ class StickerProcessorTests(unittest.TestCase):
                     ],
                     [0, 0, 0, 0],
                 )
+
+    def test_legacy_style_defaults_to_clean_flat_finish(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            image = Image.new("RGB", (500, 420), self.key)
+            ImageDraw.Draw(image).ellipse((90, 65, 410, 360), fill="#ffd43b")
+            run_dir = self.make_run(Path(temp), image, ["legacy"])
+            request_path = run_dir / "sticker_request.json"
+            request = json.loads(request_path.read_text(encoding="utf-8"))
+            request.pop("template")
+            request.pop("finish")
+            request_path.write_text(json.dumps(request), encoding="utf-8")
+
+            report = PROCESSOR.process_run(run_dir)
+
+            self.assertTrue(report["ok"], report)
+            self.assertEqual(report["template"], "colorful-hand-drawn")
+            self.assertEqual(report["finish"], "clean-flat")
+            manifest = json.loads(
+                (run_dir / "final" / "manifest.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["template"], "colorful-hand-drawn")
+            self.assertEqual(manifest["finish"], "clean-flat")
 
 
 if __name__ == "__main__":

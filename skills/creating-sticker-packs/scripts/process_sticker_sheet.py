@@ -455,11 +455,16 @@ def process_run(run_dir: Path) -> dict[str, object]:
     work_dir.mkdir(parents=True, exist_ok=True)
     qa_dir.mkdir(parents=True, exist_ok=True)
 
+    raw_template = request.get("template", request.get("style", "reference-derived"))
+    raw_finish = request.get("finish", "clean-flat")
+
     report: dict[str, Any] = {
         "schema_version": 1,
         "ok": False,
         "pack_name": request.get("pack_name", "sticker-pack"),
-        "style": request.get("style", "reference-derived"),
+        "template": raw_template if isinstance(raw_template, str) else "",
+        "finish": raw_finish if isinstance(raw_finish, str) else "",
+        "style": raw_template if isinstance(raw_template, str) else "",
         "chroma_key": request.get("chroma_key"),
         "groups": [],
         "errors": [],
@@ -468,6 +473,14 @@ def process_run(run_dir: Path) -> dict[str, object]:
     staged: list[dict[str, Any]] = []
 
     try:
+        if not isinstance(raw_template, str) or not raw_template.strip():
+            raise ProcessingFailure("invalid-request", "template must be a non-empty string")
+        if not isinstance(raw_finish, str) or not raw_finish.strip():
+            raise ProcessingFailure("invalid-request", "finish must be a non-empty string")
+        template = raw_template.strip()
+        finish = raw_finish.strip()
+        report.update({"template": template, "finish": finish, "style": template})
+
         key = parse_color(str(request.get("chroma_key", "")))
         canvas_size = int(request.get("canvas_size", 512))
         padding_ratio = float(request.get("padding_ratio", 0.1))
@@ -580,6 +593,8 @@ def process_run(run_dir: Path) -> dict[str, object]:
                 "group": item["group"],
                 "width": canvas_size,
                 "height": canvas_size,
+                "template": report["template"],
+                "finish": report["finish"],
                 "style": report["style"],
                 "path": destination.name,
                 "sha256": _sha256(destination),
@@ -592,6 +607,8 @@ def process_run(run_dir: Path) -> dict[str, object]:
         manifest = {
             "schema_version": 1,
             "pack_name": report["pack_name"],
+            "template": report["template"],
+            "finish": report["finish"],
             "style": report["style"],
             "chroma_key": report["chroma_key"],
             "stickers": manifest_items,

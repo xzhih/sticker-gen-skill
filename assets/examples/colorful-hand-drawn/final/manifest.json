@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "pack_name": "colorful-hand-drawn-showcase",
+  "template": "colorful-hand-drawn",
+  "finish": "marker-grain",
   "style": "colorful-hand-drawn",
   "chroma_key": "#ff00ff",
   "stickers": [
@@ -11,6 +13,8 @@
       "group": "showcase",
       "width": 1024,
       "height": 1024,
+      "template": "colorful-hand-drawn",
+      "finish": "marker-grain",
       "style": "colorful-hand-drawn",
       "path": "panda-planner.png",
       "sha256": "79a8134ad2c0539dd3fb3d0f1eb3205310a895deb2772922f9985fd513be3667"
@@ -22,6 +26,8 @@
       "group": "showcase",
       "width": 1024,
       "height": 1024,
+      "template": "colorful-hand-drawn",
+      "finish": "marker-grain",
       "style": "colorful-hand-drawn",
       "path": "rocket.png",
       "sha256": "6141e3c7a6d0878daf3e20a92e43f6a61d804c2208691ed6f130d1bec6d31697"
@@ -33,6 +39,8 @@
       "group": "showcase",
       "width": 1024,
       "height": 1024,
+      "template": "colorful-hand-drawn",
+      "finish": "marker-grain",
       "style": "colorful-hand-drawn",
       "path": "sun.png",
       "sha256": "308c98598c91d25fc9511e394b2663c884fcc2148d736b80b327524fe28e207f"
@@ -44,6 +52,8 @@
       "group": "showcase",
       "width": 1024,
       "height": 1024,
+      "template": "colorful-hand-drawn",
+      "finish": "marker-grain",
       "style": "colorful-hand-drawn",
       "path": "paintbrush.png",
       "sha256": "2f004d748e82a7f3d9bf25dd8f0b9dabdff61ab414d3bd2738baf8599be166e9"

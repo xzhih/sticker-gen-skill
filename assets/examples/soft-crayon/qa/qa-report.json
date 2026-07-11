@@ -2,6 +2,8 @@
   "schema_version": 1,
   "ok": true,
   "pack_name": "soft-crayon-showcase",
+  "template": "soft-crayon",
+  "finish": "soft-crayon",
   "style": "soft-crayon",
   "chroma_key": "#00ff00",
   "groups": [

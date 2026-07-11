@@ -2,6 +2,8 @@
   "schema_version": 1,
   "ok": true,
   "pack_name": "retro-print-showcase",
+  "template": "retro-print",
+  "finish": "retro-screen-print",
   "style": "retro-print",
   "chroma_key": "#00e5ff",
   "groups": [

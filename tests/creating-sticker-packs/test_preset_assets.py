@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,70 @@ PRESET = "orbit-task-crew"
 
 
 class PresetAssetTests(unittest.TestCase):
+    def test_finish_comparison_assets_are_transparent_and_documented(self) -> None:
+        finishes = [
+            "clean-flat",
+            "marker-grain",
+            "ink-doodle",
+            "retro-screen-print",
+            "soft-crayon",
+        ]
+        readmes = [
+            (ROOT / "README.md").read_text(encoding="utf-8"),
+            (ROOT / "README.zh.md").read_text(encoding="utf-8"),
+        ]
+        for finish in finishes:
+            relative_path = f"assets/finish-comparison/{finish}.png"
+            for readme in readmes:
+                with self.subTest(finish=finish):
+                    self.assertIn(relative_path, readme)
+
+            image_path = ROOT / relative_path
+            with Image.open(image_path) as image:
+                rgba = image.convert("RGBA")
+                self.assertEqual(rgba.size, (768, 768))
+                self.assertEqual(rgba.getchannel("A").getextrema(), (0, 255))
+                self.assertTrue(
+                    all(
+                        rgba.getpixel(point)[3] == 0
+                        for point in ((0, 0), (767, 0), (0, 767), (767, 767))
+                    )
+                )
+
+            if finish != "clean-flat":
+                anchor_path = (
+                    ROOT
+                    / "skills/creating-sticker-packs/references/finish-anchors"
+                    / f"{finish}.png"
+                )
+                with Image.open(anchor_path) as anchor:
+                    rgba = anchor.convert("RGBA")
+                    self.assertEqual(rgba.size, (768, 768))
+                    self.assertEqual(rgba.getchannel("A").getextrema(), (0, 255))
+
+    def test_showcase_manifests_record_template_and_finish(self) -> None:
+        expected = {
+            "colorful-hand-drawn": "marker-grain",
+            "monochrome-doodle": "ink-doodle",
+            "orbit-task-crew": "clean-flat",
+            "retro-print": "retro-screen-print",
+            "soft-crayon": "soft-crayon",
+        }
+        for template, finish in expected.items():
+            manifest_path = ROOT / "assets/examples" / template / "final/manifest.json"
+            report_path = ROOT / "assets/examples" / template / "qa/qa-report.json"
+            for path in (manifest_path, report_path):
+                data = json.loads(path.read_text(encoding="utf-8"))
+                with self.subTest(path=path):
+                    self.assertEqual(data["template"], template)
+                    self.assertEqual(data["finish"], finish)
+
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for sticker in manifest["stickers"]:
+                with self.subTest(path=manifest_path, sticker=sticker["slug"]):
+                    self.assertEqual(sticker["template"], template)
+                    self.assertEqual(sticker["finish"], finish)
+
     def test_shipped_text_has_no_source_project_or_host_font_dependency(self) -> None:
         text_files = [
             ROOT / "README.md",

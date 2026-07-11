@@ -2,6 +2,8 @@
   "schema_version": 1,
   "ok": true,
   "pack_name": "monochrome-doodle-showcase",
+  "template": "monochrome-doodle",
+  "finish": "ink-doodle",
   "style": "monochrome-doodle",
   "chroma_key": "#00e5ff",
   "groups": [

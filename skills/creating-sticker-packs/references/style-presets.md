@@ -63,7 +63,7 @@ Extract line construction, palette roles, silhouette and proportion, face and pr
 
 ## Finish Options
 
-Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`. The finish controls material only; it does not change the selected template's silhouette, palette roles, face language, rim, subject count, or composition.
+Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`. The finish controls material only; it does not change the selected template's silhouette, palette roles, face language, rim, subject count, or composition. A selected texture finish must remain clearly recognizable at normal thumbnail size rather than collapsing into faint generic noise.
 
 ### Clean Flat (default)
 
@@ -73,11 +73,15 @@ Avoid visible grain, hatching, halftone, wax, paper texture, registration offset
 
 ### Marker Grain
 
-Prompt clause: `light marker or colored-pencil grain inside otherwise flat opaque color regions; keep contours and edges crisp.`
+Visual anchor: [marker-grain.png](finish-anchors/marker-grain.png)
 
-Avoid heavy scratchiness, paper background texture, and grain that reduces thumbnail readability.
+Prompt clause: `clearly visible layered marker or colored-pencil strokes throughout opaque color regions; directional hand-filled marks, slightly uneven fill density, and subtle pressure variation in the drawn contour; retain crisp readable sticker edges.`
+
+Avoid muddy overworking, realistic canvas fibers, and scratchiness that destroys thumbnail readability.
 
 ### Ink Doodle
+
+Visual anchor: [ink-doodle.png](finish-anchors/ink-doodle.png)
 
 Prompt clause: `sparse controlled ink hatching and a few scribble marks inside the silhouette; preserve clean opaque fills and readable negative space.`
 
@@ -85,15 +89,19 @@ Avoid dense crosshatching, gray wash, notebook-paper treatment, and detached mar
 
 ### Retro Screen Print
 
-Prompt clause: `restrained halftone, light ink grain, and slight registration offset inside flat spot-color shapes; preserve opaque edges.`
+Visual anchor: [retro-screen-print.png](finish-anchors/retro-screen-print.png)
 
-Avoid photographic grain, distressed transparency holes, smooth gradients, chrome, and neon glow.
+Prompt clause: `clearly visible vintage print character: imperfect bold ink contour, controlled stipple shading concentrated near selected edges, screen-print dots and ink grain across flat spot colors, warm-white backing, and a very slight registration offset confined inside opaque shapes.`
+
+Avoid a uniform digital halftone filter, photographic grain, distressed transparency holes, smooth gradients, chrome, and neon glow.
 
 ### Soft Crayon
 
-Prompt clause: `visible but restrained wax or pastel grain inside opaque color regions; preserve continuous readable contours and clean alpha edges.`
+Visual anchor: [soft-crayon.png](finish-anchors/soft-crayon.png)
 
-Avoid airbrush blur, watercolor bleed, translucent fog, and loose dust.
+Prompt clause: `authentic wax-crayon or pastel-on-paper treatment: clearly visible broken strokes, irregular paper tooth showing as small pale gaps inside opaque fills, layered short scribbles, and a dark gray waxy hand-drawn contour; preserve a connected backing and clean extraction edge.`
+
+Avoid a faint generic noise overlay, airbrush blur, watercolor bleed, translucent fog, and loose dust.
 
 ## Chroma Selection
 

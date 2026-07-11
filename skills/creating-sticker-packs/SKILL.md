@@ -57,13 +57,17 @@ The anchor locks line construction, palette roles, texture, proportions, face la
 
 Default an `orbit-task-crew` pack to two source groups when the brief supports it: three distinct task-role mascots, followed by four to six celestial or work-object stickers. Keep every output independently usable. The final website or document may arrange the crew near a curved ground and the objects above them, but do not bake that full layout into each sticker sheet.
 
+### Built-In Finish Anchors
+
+The four non-flat finishes have visual anchors under `references/finish-anchors/`. When `marker-grain`, `ink-doodle`, `retro-screen-print`, or `soft-crayon` is selected, provide its anchor to every visual-generation request when supported, including the first group. A template or canonical anchor controls subject family, silhouette, proportions, face language, palette roles, and composition; the finish anchor controls material treatment only. The requested subjects never come from the finish anchor. `clean-flat` uses its exact prompt clause and no finish anchor.
+
 ## Image Generation
 
 Use the available image-generation capability. Do not require a particular image API, CLI, model, or sub-skill. Prefer one lightweight visual worker per independent source group when available; otherwise perform the same checks in the parent. If the tool cannot accept reference images, encode the canonical anchor's observable traits precisely in the prompt and visually compare the result before accepting it.
 
 Each sheet contains three through six complete subjects on one perfectly flat chroma background, with generous outer margins and large blank gaps. Use an informal row or arc, not equal cells. Require one connected sticker silhouette per subject. Join small accents through the backing rim, or omit detached marks when the template has no rim.
 
-Write separate prompt clauses for the selected template and finish. When finish is omitted, include the exact `clean-flat` clause from [style-presets.md](references/style-presets.md). Do not let a texture finish alter the template's family traits.
+Write separate prompt clauses for the selected template and finish. When finish is omitted, include the exact `clean-flat` clause from [style-presets.md](references/style-presets.md). Do not let a texture finish alter the template's family traits, and do not weaken a selected textured finish into barely visible generic noise.
 
 Before accepting a source, verify exact count, identity, style, spacing, clipping, background flatness, and accidental text. Copy the selected file into `decoded/`, record its `source_path`, then mark that visual job complete.
 

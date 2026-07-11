@@ -63,7 +63,7 @@ run/
     └── qa-report.json
 ```
 
-Every accepted sticker is a square RGBA PNG with transparent corners and consistent padding. Packaging is withheld when subject count, clipping, request data, or source validation fails.
+Every accepted sticker is a square RGBA PNG with transparent corners and consistent padding. The manifest and QA report record `template` and `finish` separately while retaining the compatible `style` field. Packaging is withheld when subject count, clipping, request data, or source validation fails.
 
 ## Verification-First Workflow
 
@@ -91,6 +91,15 @@ Each template defines line, palette roles, silhouette, face and prop language, r
 | <img src="assets/templates-gallery/soft-crayon__Cloud.png" width="96" alt="soft-crayon template preview"> | `soft-crayon` | `clean-flat` | `soft-crayon` | Gentle kids, wellness, journaling, bedtime, and warm playful collections |
 
 The preview images for the last four rows intentionally demonstrate their optional texture finish. They are not the default rendering mode for a new pack.
+
+### Same Sticker, Different Finishes
+
+The comparison below keeps the same `colorful-hand-drawn` star character, palette, and composition while changing only the finish. Read left to right to compare smooth flat color, hand-colored pencil, ink hatching, vintage ink printing, and wax crayon on paper.
+
+| `clean-flat` (default) | `marker-grain` | `ink-doodle` | `retro-screen-print` | `soft-crayon` |
+| --- | --- | --- | --- | --- |
+| <img src="assets/finish-comparison/clean-flat.png" width="132" alt="clean-flat star sticker with smooth solid color"> | <img src="assets/finish-comparison/marker-grain.png" width="132" alt="marker-grain star sticker with visible colored-pencil strokes"> | <img src="assets/finish-comparison/ink-doodle.png" width="132" alt="ink-doodle star sticker with controlled hatching"> | <img src="assets/finish-comparison/retro-screen-print.png" width="132" alt="retro-screen-print star sticker with vintage stippled ink"> | <img src="assets/finish-comparison/soft-crayon.png" width="132" alt="soft-crayon star sticker with paper tooth and wax strokes"> |
+| Smooth opaque fills with no visible material texture | Layered pencil strokes, hand-filled density variation, and pressure-sensitive contour | Sparse hatching and controlled ink marks | Edge stippling, aged ink grain, warm-white backing, and slight registration character | Broken wax strokes, visible paper tooth, and dark-gray crayon contour |
 
 ## Requirements
 

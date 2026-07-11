@@ -113,6 +113,8 @@ Write one concise prompt per source group in this order:
 7. Rim/backing treatment that keeps intended accents connected.
 8. No text, labels, logos, scenery, gradients, shadows, glow, crop, overlap, or loose fragments.
 
+For a non-flat finish, also attach its bundled `references/finish-anchors/<finish>.png` when the image-generation capability supports multiple references. Template and canonical references take precedence for geometry and character identity; the finish reference takes precedence only for surface material. If only one reference is supported, encode the finish anchor's observable material traits in the prompt and keep the canonical template anchor attached.
+
 Each source sheet contains three through six subjects. Split larger packs into multiple jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
 
 For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask the image generator to render the final planetary website composition; arrangement belongs to the consuming layout.

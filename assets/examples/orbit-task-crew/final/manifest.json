@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "pack_name": "orbit-task-crew-showcase",
+  "template": "orbit-task-crew",
+  "finish": "clean-flat",
   "style": "orbit-task-crew",
   "chroma_key": "#00ff00",
   "stickers": [
@@ -11,6 +13,8 @@
       "group": "task-crew",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "topic-scout.png",
       "sha256": "e26c3fa84674e3d8206db146d991d629eb22985ae2d021cb8b04f108d183c5a3"
@@ -22,6 +26,8 @@
       "group": "task-crew",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "outline-editor.png",
       "sha256": "f9e2fbccea3e06f8370e65f3c9f64b2c5fdaa0ee9e2276db110477a53e617449"
@@ -33,6 +39,8 @@
       "group": "task-crew",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "publish-planner.png",
       "sha256": "14eca752ed2a80c79721c6422ffe8b90a35e2a3af46361ec5530c889f2a13d69"
@@ -44,6 +52,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "sun.png",
       "sha256": "28168b15401548df5e8927915fcfd4ff1dce667ba8398ac5e8989fe0c4cb91d9"
@@ -55,6 +65,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "moon.png",
       "sha256": "bd5daad1e7cf3d187c256ff58d7e93a3235319542191deb501e8b51840e31354"
@@ -66,6 +78,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "planet.png",
       "sha256": "4f62085187da572c83b4a69bff3342581f3827b0ab057817f7744cae2f94d59f"
@@ -77,6 +91,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "comet.png",
       "sha256": "bce88006f677661e2cb0eea9d1a825e1d7e1b39ff8a05b48a0fcf6b5c2c5ea2c"
@@ -88,6 +104,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "paper-plane.png",
       "sha256": "195332428e7558fde8d9be435d1e5f945df086f50996d6b4759fc5f661e87d1d"
@@ -99,6 +117,8 @@
       "group": "orbit-objects",
       "width": 1024,
       "height": 1024,
+      "template": "orbit-task-crew",
+      "finish": "clean-flat",
       "style": "orbit-task-crew",
       "path": "pencil.png",
       "sha256": "95cb6b1e405133d3acc1e21d6ad99d33fafda0327161cd9c0a9afc9cb63d8ae6"

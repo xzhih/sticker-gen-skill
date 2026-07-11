@@ -2,6 +2,8 @@
   "schema_version": 1,
   "ok": true,
   "pack_name": "orbit-task-crew-showcase",
+  "template": "orbit-task-crew",
+  "finish": "clean-flat",
   "style": "orbit-task-crew",
   "chroma_key": "#00ff00",
   "groups": [

@@ -2,6 +2,8 @@
   "schema_version": 1,
   "ok": true,
   "pack_name": "colorful-hand-drawn-showcase",
+  "template": "colorful-hand-drawn",
+  "finish": "marker-grain",
   "style": "colorful-hand-drawn",
   "chroma_key": "#ff00ff",
   "groups": [

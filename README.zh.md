@@ -63,7 +63,7 @@ run/
     └── qa-report.json
 ```
 
-每张通过检查的贴纸都是带透明角、留白一致的正方形 RGBA PNG。只要主体数量、裁切、请求数据或源图检查不通过，处理器就不会生成最终 manifest。
+每张通过检查的贴纸都是带透明角、留白一致的正方形 RGBA PNG。manifest 与 QA 报告会分别记录 `template` 和 `finish`，同时保留兼容字段 `style`。只要主体数量、裁切、请求数据或源图检查不通过，处理器就不会生成最终 manifest。
 
 ## 验证优先的工作流
 
@@ -91,6 +91,15 @@ run/
 | <img src="assets/templates-gallery/soft-crayon__Cloud.png" width="96" alt="soft-crayon 模板预览"> | `soft-crayon` | `clean-flat` | `soft-crayon` | 儿童、疗愈、手帐、睡前和温暖俏皮的贴纸系列 |
 
 后四行预览图刻意展示各自的可选纹理 finish，不代表新建贴纸包的默认渲染方式。
+
+### 同一贴纸的 Finish 对照
+
+下面固定同一个 `colorful-hand-drawn` 星星角色、配色和构图，只改变 finish。由左到右可以直接比较平滑纯色、彩铅手绘、墨线排线、复古油墨刻印和纸面蜡笔。
+
+| `clean-flat`（默认） | `marker-grain` | `ink-doodle` | `retro-screen-print` | `soft-crayon` |
+| --- | --- | --- | --- | --- |
+| <img src="assets/finish-comparison/clean-flat.png" width="132" alt="clean-flat：平滑纯色星星贴纸"> | <img src="assets/finish-comparison/marker-grain.png" width="132" alt="marker-grain：带明显彩铅笔触的星星贴纸"> | <img src="assets/finish-comparison/ink-doodle.png" width="132" alt="ink-doodle：带受控墨线排线的星星贴纸"> | <img src="assets/finish-comparison/retro-screen-print.png" width="132" alt="retro-screen-print：带复古油墨刻印的星星贴纸"> | <img src="assets/finish-comparison/soft-crayon.png" width="132" alt="soft-crayon：带纸面蜡笔纹理的星星贴纸"> |
+| 平滑不透明色块，无可见材质纹理 | 分层彩铅笔触、手填密度变化与不规则线压 | 稀疏排线与少量手绘墨迹 | 边缘点描、旧式油墨颗粒、暖白纸边与轻微套色感 | 断续蜡笔笔触、纸张齿纹留白与深灰蜡质轮廓 |
 
 ## 运行要求
 
