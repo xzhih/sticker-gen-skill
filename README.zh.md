@@ -9,12 +9,14 @@
 ## 可以创建什么
 
 - 手绘角色与物件贴纸包
+- 以彩色底形作为轮廓的干净 UI 图标贴纸
+- 带准确短文案的原创口号贴纸
 - 吉祥物和参考图衍生的贴纸系列
 - 留白一致的透明正方形 PNG 素材
 - 包含名称、尺寸、风格信息和校验值的 manifest
 - 棋盘格总览图与结构化 QA 报告
 
-skill 会分别选择 **模板** 和 **finish**。模板定义视觉家族，内置模板为 `orbit-task-crew`、`colorful-hand-drawn`、`monochrome-doodle`、`retro-print` 和 `soft-crayon`；`reference-derived` 使用用户提供的参考图。finish 只定义表面处理：`clean-flat`（默认）、`marker-grain`、`ink-doodle`、`retro-screen-print` 和 `soft-crayon`。
+skill 会分别选择 **模板** 和 **finish**。模板定义视觉家族，内置模板为 `orbit-task-crew`、`pop-slogan-decals`、`colorful-hand-drawn`、`monochrome-doodle`、`retro-print`、`soft-crayon` 和 `soft-ui-glyphs`；`reference-derived` 使用用户提供的参考图。finish 只定义表面处理：`clean-flat`（默认）、`marker-grain`、`ink-doodle`、`retro-screen-print` 和 `soft-crayon`。
 
 ## 安装
 
@@ -34,6 +36,10 @@ npx skills@latest add xzhih/sticker-gen-skill --skill creating-sticker-packs
 使用 $creating-sticker-packs 的 monochrome-doodle 模板和 ink-doodle finish，为演示文稿制作一组贴纸：灵感、调研、草稿、评审、发布和庆祝。
 
 使用 $creating-sticker-packs 的 orbit-task-crew 模板和 clean-flat finish，制作三个多彩内容工作角色，以及六个天体与工作物件贴纸。
+
+使用 $creating-sticker-packs 的 pop-slogan-decals 模板和 retro-screen-print finish，制作六张原创行动口号贴纸：MAKE WAVES、STAY CURIOUS、GO CREATE、KEEP MOMENTUM、BRIGHT IDEA 和 PLAY MORE。
+
+使用 $creating-sticker-packs 的 soft-ui-glyphs 模板和 clean-flat finish，制作六张产品操作图标贴纸：专注模式、快速笔记、上传、链接、搜索和调节。使用有分量的圆角单线图形、充足舒展的内部留白和克制的哑光彩色底形；彩色底形直接作为贴纸轮廓，不要外部刀模边或阴影。
 ```
 
 ## 输入
@@ -85,12 +91,14 @@ run/
 | 预览 | 模板 | 默认 finish | 可选纹理 finish | 适合场景 |
 | --- | --- | --- | --- | --- |
 | <img src="assets/templates-gallery/orbit-task-crew__TopicScout.png" width="96" alt="orbit-task-crew 模板预览"> | `orbit-task-crew` | `clean-flat` | `marker-grain`、`ink-doodle`、`retro-screen-print` 或 `soft-crayon` | 产品引导、任务角色、工作流空状态、趣味欢迎页面，以及角色与物件配套的视觉系统 |
+| <img src="assets/templates-gallery/pop-slogan-decals__MakeWaves.png" width="96" alt="pop-slogan-decals 模板预览"> | `pop-slogan-decals` | `clean-flat` | `retro-screen-print` | 原创行动口号、活动图形、编辑装饰、包装贴纸和高能量社交内容 |
 | <img src="assets/templates-gallery/colorful-hand-drawn__PandaPlanner.png" width="96" alt="colorful-hand-drawn 模板预览"> | `colorful-hand-drawn` | `clean-flat` | `marker-grain` | 友好吉祥物、效率角色、富有表现力的道具和轻松的社交贴纸 |
 | <img src="assets/templates-gallery/monochrome-doodle__CoffeeCup.png" width="96" alt="monochrome-doodle 模板预览"> | `monochrome-doodle` | `clean-flat` | `ink-doodle` | 编辑批注、演示文稿、笔记和简洁的低色工具贴纸 |
 | <img src="assets/templates-gallery/retro-print__CassettePlayer.png" width="96" alt="retro-print 模板预览"> | `retro-print` | `clean-flat` | `retro-screen-print` | 音乐、本地文化、美食、创客项目、纪念品和强烈海报感的系列 |
 | <img src="assets/templates-gallery/soft-crayon__Cloud.png" width="96" alt="soft-crayon 模板预览"> | `soft-crayon` | `clean-flat` | `soft-crayon` | 儿童、疗愈、手帐、睡前和温暖俏皮的贴纸系列 |
+| <img src="assets/templates-gallery/soft-ui-glyphs__UploadReady.png" width="96" alt="soft-ui-glyphs 模板预览"> | `soft-ui-glyphs` | `clean-flat` | 不建议添加纹理 | 产品引导、设置、快捷操作、开发者工具、文档和功能说明 |
 
-后四行预览图刻意展示各自的可选纹理 finish，不代表新建贴纸包的默认渲染方式。
+部分模板预览图刻意展示其可选纹理 finish，不代表新建贴纸包的默认渲染方式。
 
 ### 同一贴纸的 Finish 对照
 
@@ -127,5 +135,5 @@ python3 -m unittest discover -s tests/creating-sticker-packs -p 'test_*.py' -v
 - `skills/creating-sticker-packs/references/` — 风格预设和工作流约定
 - `tests/creating-sticker-packs/` — 处理器单元测试
 - `assets/` — 中英文海报、模板预览和通过验证的示例贴纸包
-- `assets/templates-gallery/` — 五种内置预设的 README 预览图
+- `assets/templates-gallery/` — 七种内置预设的 README 预览图
 - `assets/examples/` — 每个示例贴纸包的最终 PNG、manifest、QA 报告和总览图

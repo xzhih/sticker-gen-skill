@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "soft-ui-glyphs-showcase",
+  "template": "soft-ui-glyphs",
+  "finish": "clean-flat",
+  "style": "soft-ui-glyphs",
+  "chroma_key": "#ef0bea",
+  "groups": [
+    {
+      "id": "showcase",
+      "source": "decoded/showcase.png",
+      "expected_count": 6,
+      "keyed_source": "work/keyed/showcase.png",
+      "ok": true,
+      "found_count": 6,
+      "boxes": [
+        [
+          140,
+          148,
+          460,
+          467
+        ],
+        [
+          626,
+          154,
+          908,
+          466
+        ],
+        [
+          1058,
+          154,
+          1373,
+          450
+        ],
+        [
+          219,
+          529,
+          542,
+          869
+        ],
+        [
+          642,
+          630,
+          934,
+          911
+        ],
+        [
+          1039,
+          559,
+          1323,
+          854
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 6
+  }
+}

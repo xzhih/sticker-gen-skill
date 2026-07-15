@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -56,8 +57,10 @@ class PresetAssetTests(unittest.TestCase):
             "colorful-hand-drawn": "marker-grain",
             "monochrome-doodle": "ink-doodle",
             "orbit-task-crew": "clean-flat",
+            "pop-slogan-decals": "retro-screen-print",
             "retro-print": "retro-screen-print",
             "soft-crayon": "soft-crayon",
+            "soft-ui-glyphs": "clean-flat",
         }
         for template, finish in expected.items():
             manifest_path = ROOT / "assets/examples" / template / "final/manifest.json"
@@ -108,6 +111,8 @@ class PresetAssetTests(unittest.TestCase):
         ]
         templates = [
             "orbit-task-crew",
+            "pop-slogan-decals",
+            "soft-ui-glyphs",
             "colorful-hand-drawn",
             "monochrome-doodle",
             "retro-print",
@@ -162,6 +167,173 @@ class PresetAssetTests(unittest.TestCase):
         with Image.open(preview) as image:
             self.assertEqual(image.mode, "RGBA")
             self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+
+    def test_pop_slogan_decals_visual_assets_are_usable(self) -> None:
+        anchor = (
+            ROOT
+            / "skills/creating-sticker-packs/references/preset-anchors/pop-slogan-decals.png"
+        )
+        preview = ROOT / "assets/templates-gallery/pop-slogan-decals__MakeWaves.png"
+        manifest_path = (
+            ROOT / "assets/examples/pop-slogan-decals/final/manifest.json"
+        )
+        expected_slugs = [
+            "make-waves",
+            "stay-curious",
+            "go-create",
+            "keep-momentum",
+            "bright-idea",
+            "play-more",
+        ]
+
+        with Image.open(anchor) as image:
+            self.assertGreaterEqual(image.width, 1600)
+            self.assertGreaterEqual(image.height, 1000)
+            self.assertIn(image.mode, {"RGB", "RGBA"})
+
+        with Image.open(preview) as image:
+            self.assertEqual(image.mode, "RGBA")
+            self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            [sticker["slug"] for sticker in manifest["stickers"]],
+            expected_slugs,
+        )
+        for slug in expected_slugs:
+            sticker_path = ROOT / "assets/examples/pop-slogan-decals/final" / f"{slug}.png"
+            with Image.open(sticker_path) as image:
+                rgba = image.convert("RGBA")
+                self.assertEqual(rgba.size, (1024, 1024))
+                self.assertTrue(
+                    all(
+                        rgba.getpixel(point)[3] == 0
+                        for point in ((0, 0), (1023, 0), (0, 1023), (1023, 1023))
+                    )
+                )
+
+    def test_soft_ui_glyphs_are_rimless_and_usable(self) -> None:
+        anchor = (
+            ROOT
+            / "skills/creating-sticker-packs/references/preset-anchors/soft-ui-glyphs.png"
+        )
+        preview = ROOT / "assets/templates-gallery/soft-ui-glyphs__UploadReady.png"
+        manifest_path = ROOT / "assets/examples/soft-ui-glyphs/final/manifest.json"
+        expected_slugs = [
+            "focus-mode",
+            "quick-note",
+            "upload-ready",
+            "link-flow",
+            "search-space",
+            "tune-controls",
+        ]
+        with Image.open(anchor) as image:
+            self.assertGreaterEqual(image.width, 1536)
+            self.assertGreaterEqual(image.height, 1000)
+            self.assertIn(image.mode, {"RGB", "RGBA"})
+
+        with Image.open(preview) as image:
+            self.assertEqual(image.mode, "RGBA")
+            self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            [sticker["slug"] for sticker in manifest["stickers"]],
+            expected_slugs,
+        )
+        key = tuple(
+            int(manifest["chroma_key"].lstrip("#")[index : index + 2], 16)
+            for index in (0, 2, 4)
+        )
+        for slug in expected_slugs:
+            sticker_path = ROOT / "assets/examples/soft-ui-glyphs/final" / f"{slug}.png"
+            with Image.open(sticker_path) as image:
+                rgba = image.convert("RGBA")
+                self.assertEqual(rgba.size, (1024, 1024))
+                self.assertTrue(
+                    all(
+                        rgba.getpixel(point)[3] == 0
+                        for point in ((0, 0), (1023, 0), (0, 1023), (1023, 1023))
+                    )
+                )
+                partial_edge_colors = set()
+                opaque = []
+                glyph = []
+                for y in range(rgba.height):
+                    for x in range(rgba.width):
+                        red, green, blue, alpha = rgba.getpixel((x, y))
+                        if 0 < alpha < 255:
+                            partial_edge_colors.add((red, green, blue))
+                        if alpha >= 250:
+                            opaque.append((x, y))
+                            if max(red, green, blue) < 70:
+                                glyph.append((x, y))
+
+                self.assertTrue(partial_edge_colors)
+                visible_edge_count = 0
+                key_like_edge_count = 0
+                light_neutral_edge_count = 0
+                for red, green, blue, alpha in rgba.get_flattened_data():
+                    if not 24 <= alpha < 255:
+                        continue
+                    visible_edge_count += 1
+                    key_distance = sum(
+                        (channel - key_channel) ** 2
+                        for channel, key_channel in zip(
+                            (red, green, blue), key, strict=True
+                        )
+                    ) ** 0.5
+                    if key_distance < 50:
+                        key_like_edge_count += 1
+                    if (
+                        min(red, green, blue) > 180
+                        and max(red, green, blue) - min(red, green, blue) < 8
+                    ):
+                        light_neutral_edge_count += 1
+                self.assertGreater(visible_edge_count, 0)
+                self.assertLess(key_like_edge_count / visible_edge_count, 0.005)
+                self.assertLess(light_neutral_edge_count / visible_edge_count, 0.12)
+
+                def bounding_box(
+                    points: list[tuple[int, int]],
+                ) -> tuple[int, int, int, int]:
+                    return (
+                        min(x for x, _ in points),
+                        min(y for _, y in points),
+                        max(x for x, _ in points) + 1,
+                        max(y for _, y in points) + 1,
+                    )
+
+                tile_box = bounding_box(opaque)
+                glyph_box = bounding_box(glyph)
+                tile_width = tile_box[2] - tile_box[0]
+                tile_height = tile_box[3] - tile_box[1]
+                glyph_width = glyph_box[2] - glyph_box[0]
+                glyph_height = glyph_box[3] - glyph_box[1]
+                width_ratio = glyph_width / tile_width
+                height_ratio = glyph_height / tile_height
+                self.assertGreaterEqual(width_ratio, 0.52)
+                self.assertLessEqual(width_ratio, 0.72)
+                self.assertGreaterEqual(height_ratio, 0.52)
+                self.assertLessEqual(height_ratio, 0.72)
+                self.assertLessEqual(min(width_ratio, height_ratio), 0.66)
+
+            manifest_item = next(
+                sticker for sticker in manifest["stickers"] if sticker["slug"] == slug
+            )
+            self.assertEqual(
+                hashlib.sha256(sticker_path.read_bytes()).hexdigest(),
+                manifest_item["sha256"],
+            )
+
+        style_contract = (
+            ROOT / "skills/creating-sticker-packs/references/style-presets.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("no exterior white or gray die-cut rim", style_contract)
+        self.assertIn("colored tile is the complete sticker silhouette", style_contract)
+        self.assertIn("5–6.5%", style_contract)
+        self.assertIn("54–64%", style_contract)
+        self.assertIn("visual breathing room", style_contract)
 
 
 if __name__ == "__main__":

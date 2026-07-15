@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "pack_name": "pop-slogan-decals-showcase",
+  "template": "pop-slogan-decals",
+  "finish": "retro-screen-print",
+  "style": "pop-slogan-decals",
+  "chroma_key": "#00ff00",
+  "stickers": [
+    {
+      "name": "make-waves",
+      "slug": "make-waves",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "make-waves.png",
+      "sha256": "d968adba79c9bcba661124a1e690c8df0a363c97057ac6649e3fd42fbc757337"
+    },
+    {
+      "name": "stay-curious",
+      "slug": "stay-curious",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "stay-curious.png",
+      "sha256": "66fa38372a5524caccc260d4e1a9cfa59181ec59ee03672f6b3b2a3861c196f5"
+    },
+    {
+      "name": "go-create",
+      "slug": "go-create",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "go-create.png",
+      "sha256": "5a8c665587092bb086b9cc09bfd9c18f2e3d331559fe7ccf0b939171f8ce10c1"
+    },
+    {
+      "name": "keep-momentum",
+      "slug": "keep-momentum",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "keep-momentum.png",
+      "sha256": "3493e041cc6950cdb32de1d197545aaa517c20651d2eb5340d8cf5225e7e4563"
+    },
+    {
+      "name": "bright-idea",
+      "slug": "bright-idea",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "bright-idea.png",
+      "sha256": "d2908b994afb998635b97d7d5230cf5dca4f5b10dee7a8eb4a164eb8ae3e89f5"
+    },
+    {
+      "name": "play-more",
+      "slug": "play-more",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "pop-slogan-decals",
+      "finish": "retro-screen-print",
+      "style": "pop-slogan-decals",
+      "path": "play-more.png",
+      "sha256": "b872fd465506be555af42dbb0db956c6170ecc1b3981eceec5bb64e9133ededc"
+    }
+  ]
+}

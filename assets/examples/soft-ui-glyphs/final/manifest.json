@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "pack_name": "soft-ui-glyphs-showcase",
+  "template": "soft-ui-glyphs",
+  "finish": "clean-flat",
+  "style": "soft-ui-glyphs",
+  "chroma_key": "#ef0bea",
+  "stickers": [
+    {
+      "name": "focus-mode",
+      "slug": "focus-mode",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "focus-mode.png",
+      "sha256": "478fb18fa7af156266aa56f1d44fb4724c8d311aa243d6c5d7eeb475ebb0d5f4"
+    },
+    {
+      "name": "quick-note",
+      "slug": "quick-note",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "quick-note.png",
+      "sha256": "f607a8dddb53003794862fd203a4df240ffe60f245380fed443d0b5f65cc75c2"
+    },
+    {
+      "name": "upload-ready",
+      "slug": "upload-ready",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "upload-ready.png",
+      "sha256": "ca1b76b46e4c0037bda12438a2d33eea206f9de097f00e3c1c4b216e2a4dc1e2"
+    },
+    {
+      "name": "link-flow",
+      "slug": "link-flow",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "link-flow.png",
+      "sha256": "3ff5604e1bc7e0d5c29d58629c59b4f43f18ce17777b10d968260ecd24a8e3dd"
+    },
+    {
+      "name": "search-space",
+      "slug": "search-space",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "search-space.png",
+      "sha256": "af78945b58ce74529de1d2c1e40581afb898e6df9e1d4fbf48515f29d0b3bd5b"
+    },
+    {
+      "name": "tune-controls",
+      "slug": "tune-controls",
+      "type": "sticker",
+      "group": "showcase",
+      "width": 1024,
+      "height": 1024,
+      "template": "soft-ui-glyphs",
+      "finish": "clean-flat",
+      "style": "soft-ui-glyphs",
+      "path": "tune-controls.png",
+      "sha256": "8e0234096a4b01b410dba8a3a03b320bac94ef3e192b8a5dd8bb531abde7d3c6"
+    }
+  ]
+}

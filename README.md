@@ -9,12 +9,14 @@ A Codex skill for creating coherent raster sticker packs as separate transparent
 ## What It Creates
 
 - Hand-drawn character and object sticker packs
+- Clean UI glyph stickers with colored tile silhouettes
+- Original slogan decals with exact short-form typography
 - Mascot and reference-derived sticker collections
 - Transparent square PNG assets with consistent padding
 - A manifest with names, dimensions, style metadata, and checksums
 - A checkerboard contact sheet and structured QA report
 
-The skill resolves two independent choices: a **template** for the visual family and a **finish** for surface treatment. Built-in template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`; `reference-derived` uses supplied images. Finish IDs are `clean-flat` (the default), `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
+The skill resolves two independent choices: a **template** for the visual family and a **finish** for surface treatment. Built-in template IDs are `orbit-task-crew`, `pop-slogan-decals`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, `soft-crayon`, and `soft-ui-glyphs`; `reference-derived` uses supplied images. Finish IDs are `clean-flat` (the default), `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
 
 ## Install
 
@@ -34,6 +36,10 @@ Use $creating-sticker-packs to turn these references into a coherent sticker col
 Use $creating-sticker-packs with the monochrome-doodle template and ink-doodle finish to create presentation stickers: idea, research, draft, review, publish, and celebrate.
 
 Use $creating-sticker-packs with the orbit-task-crew template and clean-flat finish to make three colorful content-workflow mascots plus six celestial and work-object stickers.
+
+Use $creating-sticker-packs with the pop-slogan-decals template and retro-screen-print finish to make six original action stickers: MAKE WAVES, STAY CURIOUS, GO CREATE, KEEP MOMENTUM, BRIGHT IDEA, and PLAY MORE.
+
+Use $creating-sticker-packs with the soft-ui-glyphs template and clean-flat finish to make six product-action icons: focus mode, quick note, upload ready, link flow, search space, and tune controls. Use confident rounded monoline glyphs, generous airy negative space, restrained matte colored tile silhouettes, and no exterior die-cut rim or shadow.
 ```
 
 ## Inputs
@@ -85,12 +91,14 @@ Each template defines line, palette roles, silhouette, face and prop language, r
 | Preview | Template | Default finish | Optional texture finish | Best for |
 | --- | --- | --- | --- | --- |
 | <img src="assets/templates-gallery/orbit-task-crew__TopicScout.png" width="96" alt="orbit-task-crew template preview"> | `orbit-task-crew` | `clean-flat` | `marker-grain`, `ink-doodle`, `retro-screen-print`, or `soft-crayon` | Product onboarding, task roles, workflow empty states, playful welcome surfaces, and coordinated character-plus-object systems |
+| <img src="assets/templates-gallery/pop-slogan-decals__MakeWaves.png" width="96" alt="pop-slogan-decals template preview"> | `pop-slogan-decals` | `clean-flat` | `retro-screen-print` | Original calls to action, campaign graphics, event decals, editorial accents, packaging, and energetic social content |
 | <img src="assets/templates-gallery/colorful-hand-drawn__PandaPlanner.png" width="96" alt="colorful-hand-drawn template preview"> | `colorful-hand-drawn` | `clean-flat` | `marker-grain` | Friendly mascots, productivity characters, expressive props, and cheerful social stickers |
 | <img src="assets/templates-gallery/monochrome-doodle__CoffeeCup.png" width="96" alt="monochrome-doodle template preview"> | `monochrome-doodle` | `clean-flat` | `ink-doodle` | Editorial annotations, presentations, notes, and crisp low-color utility stickers |
 | <img src="assets/templates-gallery/retro-print__CassettePlayer.png" width="96" alt="retro-print template preview"> | `retro-print` | `clean-flat` | `retro-screen-print` | Music, local culture, food, maker projects, souvenirs, and bold poster-like collections |
 | <img src="assets/templates-gallery/soft-crayon__Cloud.png" width="96" alt="soft-crayon template preview"> | `soft-crayon` | `clean-flat` | `soft-crayon` | Gentle kids, wellness, journaling, bedtime, and warm playful collections |
+| <img src="assets/templates-gallery/soft-ui-glyphs__UploadReady.png" width="96" alt="soft-ui-glyphs template preview"> | `soft-ui-glyphs` | `clean-flat` | None recommended | Product onboarding, settings, shortcuts, developer tools, documentation, and feature callouts |
 
-The preview images for the last four rows intentionally demonstrate their optional texture finish. They are not the default rendering mode for a new pack.
+Some template previews intentionally demonstrate their optional texture finish. They are not the default rendering mode for a new pack.
 
 ### Same Sticker, Different Finishes
 
@@ -127,5 +135,5 @@ python3 -m unittest discover -s tests/creating-sticker-packs -p 'test_*.py' -v
 - `skills/creating-sticker-packs/references/` — style presets and workflow contract
 - `tests/creating-sticker-packs/` — processor unit tests
 - `assets/` — bilingual posters, template previews, and validated showcase packs
-- `assets/templates-gallery/` — README preview images for the five built-in presets
+- `assets/templates-gallery/` — README preview images for the seven built-in presets
 - `assets/examples/` — final PNGs, manifests, QA reports, and contact sheets for each showcased pack

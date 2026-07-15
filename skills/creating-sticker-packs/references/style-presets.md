@@ -4,7 +4,7 @@ Choose a `template` for the subject family, then choose a `finish` for surface t
 
 ## Template IDs
 
-Built-in template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. `reference-derived` is available when the user supplies usable visual references.
+Built-in template IDs are `orbit-task-crew`, `pop-slogan-decals`, `soft-ui-glyphs`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. `reference-derived` is available when the user supplies usable visual references.
 
 ### Orbit Task Crew
 
@@ -20,6 +20,35 @@ Use the bundled [visual anchor](preset-anchors/orbit-task-crew.png) with every s
 - **Rim:** broad white die-cut backing connected around hands, props, and intentional accents.
 - **Composition:** a three-role crew group plus a four-to-six object group, each with generous real blank gaps.
 - **Avoid:** astronauts by default, full space scenes, identical poses, costume drift, thin vector lines, dense micro-detail, typography, logos, and branded-character imitation.
+
+### Pop Slogan Decals
+
+Use the bundled [visual anchor](preset-anchors/pop-slogan-decals.png) with every source group. The anchor demonstrates `retro-screen-print`; the selected finish still controls surface treatment, so remove its visible grain when `clean-flat` is selected.
+
+- **Intent:** original short calls to action rendered as energetic editorial decals, never copied advertising slogans or brand marks.
+- **Typography:** one to three short words in compact bold uppercase; condensed or italic display lettering; exact spelling is mandatory and the phrase occupies roughly 55–75% of the badge.
+- **Line:** thick slightly imperfect black outer contour with simpler black internal separators.
+- **Palette:** three to six high-saturation spot-color roles selected from aqua, hot pink, orange, sunny yellow, cobalt, black, and warm white.
+- **Shape grammar:** original irregular ripple badges, speech bursts, ribbons, shields, scallops, flower-like badges, and abstract motion forms; vary silhouettes across the pack.
+- **Accent language:** one to three connected rays, ticks, sparks, dots, or speed marks that support the phrase without becoming loose fragments.
+- **Rim:** broad connected warm-white die-cut backing.
+- **Composition:** one exact phrase per sticker, with strong type hierarchy, generous outer margins, and no product mockup.
+- **Avoid:** phrases copied from references, logos, brand names, duplicated anchor layouts, bottle or laptop scenes, photographic surfaces, long sentences, tiny legal text, and illegible novelty lettering.
+
+### Soft UI Glyphs
+
+Use the bundled [visual anchor](preset-anchors/soft-ui-glyphs.png) with every source group. Its white canvas is presentation-only and is not a sticker backing.
+
+- **Intent:** compact product-action and interface-concept glyphs for onboarding, settings, shortcuts, documentation, and feature callouts.
+- **Line:** confident medium-bold near-black monoline with constant optical weight, fully rounded caps, and fully rounded joins. Target 5–6.5% of the backing's short edge, never more than 7%, and keep perceived stroke variation within 10% across a pack.
+- **Palette:** one muted matte tile color per sticker, drawn from dusty lavender, quiet sage, warm coral, muted aqua, soft butter yellow, and powder blue.
+- **Tile grammar:** controlled circles, rounded squares, arches, capsules, and wide rounded rectangles with no tile stroke; vary silhouettes without introducing random blobs.
+- **Glyph grammar:** draw one clear custom pictogram with long confident strokes, large-radius turns, and calm optical rhythm. Let component count follow the subject; repeated controls or marks are valid when deliberately aligned. Avoid unnecessary fragmentation, generic icon-library construction, and block-built corners.
+- **Rim:** none by default. The colored tile is the complete sticker silhouette; require no exterior white or gray die-cut rim unless the user explicitly asks for one.
+- **Composition:** center the optical mass and size the glyph bounding box to roughly 54–64% of the backing in each axis, leaving about 17–23% visual breathing room. A clearly directional glyph may reach 72% in one axis only; keep the other axis at or below 66%.
+- **Finish:** use `clean-flat`; keep each tile matte and nearly solid. Allow only very gentle diffuse tonal modulation that has no readable light direction; reject directional gradients, lighting, shadows, or visible material texture.
+- **Edge:** preserve subpixel antialiasing and decontaminate edge RGB after chroma removal. Reject hard-threshold stair steps, black premultiplied fringes, and magenta, green, or cyan key-color halos.
+- **Avoid:** exterior rims, outlines around the colored tile, offset underlays, strong or directional gradients, gloss, lighting, cast or drop shadows, grain, paper texture, 3D depth, square caps, miter joins, thick rectangular construction, cramped scale, text, letters, device mockups, and copied reference-icon geometry.
 
 ### Colorful Hand-Drawn
 
@@ -67,7 +96,7 @@ Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`,
 
 ### Clean Flat (default)
 
-Prompt clause: `clean flat cartoon color; opaque smooth high-saturation fills; at most gentle tonal modulation inside large fills; no visible material texture.`
+Prompt clause: `clean flat color; opaque smooth fills using the selected template palette; at most gentle tonal modulation inside large fills unless the template requires uniform solid color; no visible material texture.`
 
 Avoid visible grain, hatching, halftone, wax, paper texture, registration offsets, airbrush, glossy highlights, realistic lighting, and 3D volume.
 

@@ -41,7 +41,7 @@ Write `sticker_request.json` before processing:
 
 Names define the expected subject count and final reading order. Keep names unique after lowercase hyphen normalization. Keep every source path inside the run directory. `template` defines the visual family; `finish` defines surface treatment and defaults to `clean-flat`. Keep `style` equal to `template` so the existing processor can write compatible manifest metadata. A legacy request that has only `style` treats that value as `template` and defaults `finish` to `clean-flat`.
 
-Template IDs are `orbit-task-crew`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
+Template IDs are `orbit-task-crew`, `pop-slogan-decals`, `soft-ui-glyphs`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
 
 For the `orbit-task-crew` preset, use the built-in two-group architecture unless the brief calls for a smaller pack:
 
@@ -110,14 +110,18 @@ Write one concise prompt per source group in this order:
 4. Informal row or arc arrangement with large real blank gaps.
 5. Complete silhouette and generous outer margins.
 6. Exact persisted chroma key as a perfectly flat solid background.
-7. Rim/backing treatment that keeps intended accents connected.
-8. No text, labels, logos, scenery, gradients, shadows, glow, crop, overlap, or loose fragments.
+7. Rim/backing treatment that keeps intended accents connected. For `soft-ui-glyphs`, state that the colored tile is the complete silhouette and require no exterior white or gray die-cut rim.
+8. No unrequested text, labels, logos, scenery, gradients, shadows, glow, crop, overlap, or loose fragments. For `pop-slogan-decals`, require only the exact requested phrase on each sticker and reject every extra or misspelled word.
 
 For a non-flat finish, also attach its bundled `references/finish-anchors/<finish>.png` when the image-generation capability supports multiple references. Template and canonical references take precedence for geometry and character identity; the finish reference takes precedence only for surface material. If only one reference is supported, encode the finish anchor's observable material traits in the prompt and keep the canonical template anchor attached.
 
 Each source sheet contains three through six subjects. Split larger packs into multiple jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
 
 For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask the image generator to render the final planetary website composition; arrangement belongs to the consuming layout.
+
+For `pop-slogan-decals`, keep phrases to one through three short words when the brief permits. State the exact phrase, badge silhouette, type contrast, spot color, and connected accent for each subject. Use original wording and geometry when references are supplied; treat references as design-language evidence, not layouts or slogans to reproduce. Inspect spelling before processing because alpha and count QA cannot detect incorrect lettering.
+
+For `soft-ui-glyphs`, state the exact action or concept, one controlled geometric tile silhouette in a muted matte color, and a confident medium-bold near-black monoline glyph. Require fully round caps and joins, a stroke width of 5–6.5% of the backing's short edge, glyph bounds of 54–64% in each axis, and generous optical breathing room. A clearly directional glyph may reach 72% in one axis only while the other stays at or below 66%. Favor long strokes, large-radius turns, and calm rhythmic alignment while letting component count follow the subject. Use the exact phrase `no exterior white or gray die-cut rim; the colored tile itself is the complete sticker silhouette`. Permit only very gentle diffuse tonal modulation with no readable light direction. Forbid offset underlays, strong or directional gradients, lighting, cast or drop shadows, texture, text, an outline around the tile, hard-threshold edges, and key-color fringe. Treat supplied references as evidence for visual grammar rather than glyphs to trace.
 
 Before selection, visually check exact count, identity, style, spacing, complete edges, flat background, and accidental text.
 

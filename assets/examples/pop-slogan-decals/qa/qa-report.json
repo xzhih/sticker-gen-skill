@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "pack_name": "pop-slogan-decals-showcase",
+  "template": "pop-slogan-decals",
+  "finish": "retro-screen-print",
+  "style": "pop-slogan-decals",
+  "chroma_key": "#00ff00",
+  "groups": [
+    {
+      "id": "showcase",
+      "source": "decoded/showcase.png",
+      "expected_count": 6,
+      "keyed_source": "work/keyed/showcase.png",
+      "ok": true,
+      "found_count": 6,
+      "boxes": [
+        [
+          55,
+          89,
+          498,
+          472
+        ],
+        [
+          541,
+          91,
+          995,
+          469
+        ],
+        [
+          1033,
+          93,
+          1479,
+          464
+        ],
+        [
+          63,
+          541,
+          518,
+          919
+        ],
+        [
+          553,
+          538,
+          983,
+          911
+        ],
+        [
+          1034,
+          518,
+          1456,
+          910
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "outputs": {
+    "manifest": "final/manifest.json",
+    "contact_sheet": "qa/contact-sheet.png",
+    "sticker_count": 6
+  }
+}
