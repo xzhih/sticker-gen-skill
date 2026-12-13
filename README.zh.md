@@ -4,7 +4,7 @@
 
 [English](README.md) | **简体中文**
 
-一个用于创建一致性栅格贴纸包的 Codex skill。它将图像生成与确定性的色键抠图、规格统一、打包和质量检查结合起来，最终交付独立的透明 PNG 文件，而不是一张不透明拼图。
+根据需求、参考图或已有的色键背景源图制作栅格贴纸包。处理器执行色键抠图（chroma key）、规格归一化和 Alpha 通道检查，每张贴纸单独交付透明 RGBA PNG。
 
 ## 可以创建什么
 
@@ -26,7 +26,7 @@ npx skills@latest add xzhih/sticker-gen-skill --skill creating-sticker-packs
 
 ## 快速开始
 
-向 Codex 提供贴纸主题、风格和输出位置：
+告诉助手贴纸主题、风格和输出位置。工具不识别 `$creating-sticker-packs` 时，可以让它直接读 [SKILL.md](skills/creating-sticker-packs/SKILL.md)，保留配套脚本和参考资料。
 
 ```text
 使用 $creating-sticker-packs 的 colorful-hand-drawn 模板和 clean-flat finish，创建六个效率工具吉祥物，分别交付为 512×512 透明 PNG。
@@ -111,14 +111,7 @@ run/
 
 ## 运行要求
 
-使用当前 agent 环境中可用的任意图片生成能力即可；本 skill 不依赖特定供应商、模型、API、CLI 或子 skill。动态 Codex 宠物和精灵图集应改用 `$hatch-pet`。
-
-内置处理器需要 Python 3，并依赖：
-
-- Pillow
-- NumPy
-
-在 Codex 工作流中，skill 会通过 `load_workspace_dependencies` 获取内置 Python 运行环境。
+新图可用当前环境的图片生成工具。已有符合要求的色键背景源图可直接[处理](skills/creating-sticker-packs/references/workflow-contract.md#deterministic-processing)。处理器需要 Python 3.10 及以上版本、Pillow 和 NumPy。请使用独立的运行目录，处理器会重建其中的 `work/` 和 `final/`。
 
 ## 测试
 
@@ -130,7 +123,7 @@ python3 -m unittest discover -s tests/creating-sticker-packs -p 'test_*.py' -v
 
 ## 仓库结构
 
-- `skills/creating-sticker-packs/` — 可安装的 Codex skill
+- `skills/creating-sticker-packs/` — 可安装的 skill
 - `skills/creating-sticker-packs/scripts/` — 确定性的抠图与打包处理器
 - `skills/creating-sticker-packs/references/` — 风格预设和工作流约定
 - `tests/creating-sticker-packs/` — 处理器单元测试

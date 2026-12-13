@@ -4,7 +4,7 @@
 
 **English** | [简体中文](README.zh.md)
 
-A Codex skill for creating coherent raster sticker packs as separate transparent PNG files. It combines image generation with deterministic chroma-key extraction, normalization, packaging, and QA.
+Create a raster sticker pack from a brief, references or chroma-key sheets. The processor uses deterministic chroma-key extraction, normalization and alpha checks to deliver separate transparent RGBA PNGs.
 
 ## What It Creates
 
@@ -26,7 +26,7 @@ npx skills@latest add xzhih/sticker-gen-skill --skill creating-sticker-packs
 
 ## Quick Start
 
-Ask Codex to use the skill with a subject list, style, and output location:
+Give your assistant the subjects, style and destination. If it does not recognize `$creating-sticker-packs`, point it to [SKILL.md](skills/creating-sticker-packs/SKILL.md) with the scripts and references alongside it.
 
 ```text
 Use $creating-sticker-packs with the colorful-hand-drawn template and clean-flat finish to make six productivity mascots. Deliver separate 512×512 transparent PNGs.
@@ -111,14 +111,7 @@ The comparison below keeps the same `colorful-hand-drawn` star character, palett
 
 ## Requirements
 
-Use any image-generation capability available in the current agent environment. The skill does not require a particular provider, model, API, CLI, or sub-skill. Animated Codex pets and sprite atlases belong to `$hatch-pet` instead.
-
-The bundled processor requires Python 3 with:
-
-- Pillow
-- NumPy
-
-During a Codex run, the skill uses `load_workspace_dependencies` to locate the bundled Python runtime.
+Use any available image generator for new artwork. Existing chroma-key sheets can go straight to [processing](skills/creating-sticker-packs/references/workflow-contract.md#deterministic-processing). The processor needs Python 3.10+, Pillow and NumPy. Use a dedicated run directory because the processor replaces `work/` and `final/`.
 
 ## Tests
 
@@ -130,7 +123,7 @@ python3 -m unittest discover -s tests/creating-sticker-packs -p 'test_*.py' -v
 
 ## Repository Layout
 
-- `skills/creating-sticker-packs/` — installable Codex skill
+- `skills/creating-sticker-packs/` — installable skill
 - `skills/creating-sticker-packs/scripts/` — deterministic extraction and packaging processor
 - `skills/creating-sticker-packs/references/` — style presets and workflow contract
 - `tests/creating-sticker-packs/` — processor unit tests

@@ -18,7 +18,7 @@ run/
 
 ## Request Schema
 
-Write `sticker_request.json` before processing:
+Use a dedicated directory for this run. Write `sticker_request.json` before processing.
 
 ```json
 {
@@ -41,7 +41,7 @@ Write `sticker_request.json` before processing:
 
 Names define the expected subject count and final reading order. Keep names unique after lowercase hyphen normalization. Keep every source path inside the run directory. `template` defines the visual family; `finish` defines surface treatment and defaults to `clean-flat`. Keep `style` equal to `template` so the existing processor can write compatible manifest metadata. A legacy request that has only `style` treats that value as `template` and defaults `finish` to `clean-flat`.
 
-Template IDs are `orbit-task-crew`, `pop-slogan-decals`, `soft-ui-glyphs`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
+Template IDs are `orbit-task-crew`, `pop-slogan-decals`, `soft-ui-glyphs`, `colorful-hand-drawn`, `monochrome-doodle`, `retro-print`, and `soft-crayon`. Use `reference-derived` for a supplied visual style. Finish IDs are `clean-flat`, `marker-grain`, `ink-doodle`, `retro-screen-print`, and `soft-crayon`.
 
 For the `orbit-task-crew` preset, use the built-in two-group architecture unless the brief calls for a smaller pack:
 
@@ -73,7 +73,7 @@ Choose the chroma key by palette distance as usual; the value above is illustrat
 
 ## Visual Job Manifest
 
-Keep `visual-jobs.json` small. Use one `anchor` job when the user references are not already a usable anchor, then one job per source group:
+Use one job per source group in `visual-jobs.json`. With no preset or user anchor, the first accepted sheet doubles as the anchor. Copy it to `references/canonical-anchor.png` before starting dependent groups.
 
 ```json
 {
@@ -115,7 +115,7 @@ Write one concise prompt per source group in this order:
 
 For a non-flat finish, also attach its bundled `references/finish-anchors/<finish>.png` when the image-generation capability supports multiple references. Template and canonical references take precedence for geometry and character identity; the finish reference takes precedence only for surface material. If only one reference is supported, encode the finish anchor's observable material traits in the prompt and keep the canonical template anchor attached.
 
-Each source sheet contains three through six subjects. Split larger packs into multiple jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
+Aim for three to six subjects per sheet. Keep smaller requests exact and split larger packs into jobs. Do not request equal grid cells; deterministic processing finds real blank gaps.
 
 For `orbit-task-crew`, state the role and oversized prop for every mascot. Prompt supporting objects as a separate family that inherits the same black contour, saturated palette, and white rim. Use `clean-flat` unless another finish is requested. Do not ask the image generator to render the final planetary website composition; arrangement belongs to the consuming layout.
 
@@ -127,16 +127,14 @@ Before selection, visually check exact count, identity, style, spacing, complete
 
 ## Deterministic Processing
 
-Call `load_workspace_dependencies` and set `PYTHON` to the exact returned Python executable. The script requires Pillow and NumPy.
+Run from the directory containing this skill's `SKILL.md`. Set `PYTHON` to an interpreter with Python 3.10+, Pillow and NumPy, or use the default `python3` below. Use absolute paths when running from elsewhere.
 
 ```bash
-SKILL_DIR="${CODEX_HOME:-$HOME/.codex}/skills/creating-sticker-packs"
-"$PYTHON" "$SKILL_DIR/scripts/process_sticker_sheet.py" \
-  --run-dir /absolute/path/to/run \
-  --force
+PYTHON="${PYTHON:-python3}"
+"$PYTHON" scripts/process_sticker_sheet.py --run-dir /absolute/path/to/run
 ```
 
-The processor writes QA even when packaging fails. It withholds `final/manifest.json` until all groups pass.
+The processor recreates `work/` and `final/` and writes into `qa/`. Keep user inputs outside those directories. Use `--force` only to replace an existing manifest and generated files in this same task-owned run. Check the current exit result and QA report. A new `final/manifest.json` requires all groups to pass.
 
 ## Failure Map
 
@@ -154,4 +152,4 @@ Preserve every decoded source group that passed. If the same visual root failure
 
 ## Final Retention
 
-Keep `sticker_request.json`, final PNGs, `final/manifest.json`, `qa/contact-sheet.png`, and `qa/qa-report.json`. Keep source groups while repairing. After success, remove generated originals, prompts, keyed intermediates, and extracted work unless the user requests debug artifacts.
+Keep `sticker_request.json`, final PNGs, `final/manifest.json`, `qa/contact-sheet.png`, and `qa/qa-report.json`. Keep source groups while repairing. After success, clean up only disposable files generated inside this run, unless debug artifacts were requested. Preserve user inputs and originals.
